@@ -1,5 +1,5 @@
 ### Welcome to the Team27 Wiki
-[Project Problem Discription [eClass]](https://eclass.srv.ualberta.ca/mod/page/view.php?id=6767418)
+[Project Problem Description [eClass]](https://eclass.srv.ualberta.ca/mod/page/view.php?id=6767418)
 
 ## Team Members
 
