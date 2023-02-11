@@ -5,7 +5,7 @@
 
 | Name  | CCID | GitHub
 | ------------- | ------------- |------------- |
-| Ian Harding H|  |
+| Ian H|  |
 | Mostafa M|  |
 | Ian M|  |
 | Grace M|  |
