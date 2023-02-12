@@ -21,7 +21,6 @@ CodeInterpreter
 CameraCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
-Collaborators
 |Display phone camera view|NewCodeController|
 ||ScannedCodeActivity|
 
