@@ -1,114 +1,98 @@
 Classes:
 
 NewCodeController
-Collaborators
-CameracodeActivity
-ScannedcodeActivty
-CodeInterpreter
-QRCode
-Responsibilities
-Activate photo camera in CameraCodeActivity and PhotoActivity
-Scan QRCodes in CameraCodeActivity camera view
-Send user from CameraCodeActivity to ScannedcodeActivity on scan
-Send scannedcode to CodeInterpreter and receive new QRCode
-Send new QRCode to ScannedCodeActivity
-Send QRCode from GeoAndCommentActivity to UserCodesDB
+|Responsibilities|Collaborators|
+|---|---|
+|Activate photo camera in CameraCodeActivity and PhotoActivity|CameracodeActivity|
+|Scan QRCodes in CameraCodeActivity camera view|ScannedcodeActivty|
+|Send user from CameraCodeActivity to ScannedcodeActivity on scan|CodeInterpreter|
+|Send scannedcode to CodeInterpreter and receive new QRCode|QRCode|
+|Send new QRCode to ScannedCodeActivity||
+|Send QRCode from GeoAndCommentActivity to UserCodesDB||
 
 CodeInterpreter
-Collaborators
-NewCodeController
-QRCode
-Responsibilities
-Determine the score of any inputed QRCode
-Determine image from any inputed QRCode
-Determine name from any inputed QRCode
-Create QRCode object
+|Responsibilities|Collaborators|
+|---|---|
+|Determine the score of any inputed QRCode|NewCodeController|
+|Determine image from any inputed QRCode|QRCode|
+|Determine name from any inputed QRCode||
+|Create QRCode object||
 
 CameraCodeActivity
+|Responsibilities|Collaborators|
+|---|---|
 Collaborators
-NewCodeController
-ScannedCodeActivity
-Responsibilities
-Display phone camera view
+|Display phone camera view|NewCodeController|
+||ScannedCodeActivity|
 
 ScannedCodeActivity
-Collaborators
-NewCodeController
-CameracodeActivity
-PhotoActivity
-GeoAndCommentActivity
-Responsibilities
-Display score,image, and name of QRcode
-Allow user to take photo of location or not (in PhotoActivity), then finalize code in GeoAndCommentActivity
+|Responsibilities|Collaborators|
+|---|---|
+|Display score,image, and name of QRcode|NewCodeController|
+|Allow user to take photo of location or not (in PhotoActivity), then finalize code in GeoAndCommentActivity|CameracodeActivity|
+||PhotoActivity|
+||GeoAndCommentActivity|
 
 PhotoActivity
-Collaborators
-NewCodeController
-ScannedCodeActivity
-GeoAndCommentActivity
-Responsibilities
-Allow user to take photo
-Allow user to confirm taken photo and finalize (go to GeoAndCommentAcitivty) or retake
+|Responsibilities|Collaborators|
+|---|---|
+|Allow user to take photo|NewCodeController|
+|Allow user to confirm taken photo and finalize (go to GeoAndCommentAcitivty) or retake|ScannedCodeActivity|
+||GeoAndCommentActivity|
 
 GeoAndCommentActivity
-Collaborators
-ScannedCodeActivity
-PhotoActivity
-QRCode
-Responsibilities
-Display score,image, and name of QRcode
-Allow user to choose whether they want their geolocation recorded
-Allow user to comment on location (or leave blank)
-Allow user to submit QRCode and add it to their stored codes
+|Responsibilities|Collaborators|
+|---|---|
+|Display score,image, and name of QRcode|ScannedCodeActivity|
+|Allow user to choose whether they want their geolocation recorded|PhotoActivity|
+|Allow user to comment on location (or leave blank)|QRCode|
+|Allow user to submit QRCode and add it to their stored codes||
 
 UserCodesDB
-Collaborators
-NewCodeController
-QRCode
-UserCodesDBConnector
-Responsibilities
-Create and add QRCode to user account in Firebase Firestore database
-Read values of QRCode in Firebase Firestore database
-Delete QRCode from user account in Firebase Firestore database
+|Responsibilities|Collaborators|
+|---|---|
+|Create and add QRCode to user account in Firebase Firestore database|NewCodeController|
+|Read values of QRCode in Firebase Firestore database|QRCode|
+|Delete QRCode from user account in Firebase Firestore database|UserCodesDBConnector|
 
 UserCodesDBConnector
-Collaborators
-UserCodesDB
-Responsibilities
-Connects to the Firebase Firestore database
+|Responsibilities|Collaborators|
+|---|---|
+|Connects to the Firebase Firestore database|UserCodesDB|
 
 QRCodes
-Collaborators
-Responsibilities
-Has unique id
-Has unique image
-Has score
-May have geolocation
-May have location comment
+|Responsibilities|Collaborators|
+|---|---|
+|Has unique id||
+|Has unique image||
+|Has score||
+|May have geolocation||
+|May have location comment||
 
 AccountActivity
-Collaborators
-Responsibilities
+|Responsibilities|Collaborators|
+|---|---|
 
 MyCodesActivity
-Collaborators
-Responsibilities
+|Responsibilities|Collaborators|
+|---|---|
 
 MyCodesOnClickActivity
-Collaborators
-Responsibilities
+|Responsibilities|Collaborators|
+|---|---|
 
 FriendsActivity
-Collaborators
-Responsibilities
+|Responsibilities|Collaborators|
+|---|---|
 
 FriendsCodesActivity
+|Responsibilities|Collaborators|
+|---|---|
 
 LeaderboardsActivity
-Collaborators
-Responsibilities
+|Responsibilities|Collaborators|
+|---|---|
 
 MapsActivity
 |Collaborators|Responsibilities|
 |----|---|
-|Stuff1|Stuff2|
