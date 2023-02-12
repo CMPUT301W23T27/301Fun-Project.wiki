@@ -17,11 +17,11 @@ AccountDB
 |Responsibilities|Collaborators|
 |---|---|
 |Create new accounts in the Firebase Firestore Database|AccountDBConnector|
-|Create and add QRCode to accounts in Firebase Firestore database|NewCodeController|
-|Read values of accounts QRCodes in Firebase Firestore database|QRCode|
-|Delete QRCode from accounts in Firebase Firestore database||
-|Create and add friends to accounts in Firebase Firestore database||
-|Delete friends from accounts in Firebase Firestore database||
+|Create/add/delete all values from accounts in Firebase Firestore database|NewCodeController|
+|Maintain and read all account values in Firebase Firestore database|
+||Account|
+||FriendsController|
+||LeaderboardsController|
 
 AccountsDBConnector
 |Responsibilities|Collaborators|
@@ -34,6 +34,7 @@ Account
 |Has a list of QRCodes||
 |Has a list of friends||
 |Has a unique username||
+|Has user rank||
 |Has geolocation preference||
 |Has contact information||
 
@@ -43,7 +44,7 @@ NewCodeController
 |Activate photo camera in CameraCodeActivity and PhotoActivity|CameracodeActivity|
 |Scan QRCodes in CameraCodeActivity camera view|ScannedcodeActivty|
 |Send user from CameraCodeActivity to ScannedcodeActivity on scan|CodeInterpreter|
-|Send scannedcode to CodeInterpreter and receive new QRCode|QRCode|
+|Send scanned QRcode to CodeInterpreter and receive new QRCode|QRCode|
 |Send new QRCode to ScannedCodeActivity|PublicQRCodes|
 |Send QRCode from GeoAndCommentActivity to UserCodesDB||
 |Tell PublicQRCodesDB if a created the user allow for a QRCodes geolocation||
@@ -94,25 +95,11 @@ QRCodes
 |May have geolocation||
 |May have location comment||
 
-PublicQRCodesDB
-|Responsibilities|Collaborators|
-|---|---|
-|Adds new QRCodes with users who found it to Firebase Firestore database|PublicQRCodesDBConnector|
-|Updates users that have found QRCodes in Firebase Firestore database||
-|Gets QRCodes and user from Firebase Firestore database||
-
-PublicQRCodesDBConnector
-|Responsibilities|Collaborators|
-|---|---|
-|Connects to the Firebase Firestore database||
-
-
 AccountController
 |Responsibilities|Collaborators|
 |---|---|
 |Store (non-code) account information for use by AccountActivity|AccountDB|
 ||AccountActivty|
-
 
 AccountActivity
 |Responsibilities|Collaborators|
@@ -127,7 +114,6 @@ MyCodesController
 |Store Account QRCodes from AccountDB|AccountDB|
 |Send QRCodes information to MyCodesActivity and MyCodesOnClickActivity||
 |Calculate QRCode quantity and total score|
-
 
 MyCodesActivity
 |Responsibilities|Collaborators|
@@ -148,8 +134,8 @@ MyCodesOnClickActivity
 FriendsController
 |Responsibilities|Collaborators|
 |---|---|
-|Store account's list of friends|AccountDB
-|Get and store friend's account information on request||
+|Store account's list of friends|AccountDB|
+|Get friend's account information on request||
 
 FriendsActivity
 |Responsibilities|Collaborators|
@@ -164,10 +150,42 @@ FriendsCodesActivity
 |Display friend's list of QRCodes|FriendsController|
 |Display friend's contact information|FriendsActivity|
 
-LeaderboardsActivity
+LeaderboardController
 |Responsibilities|Collaborators|
 |---|---|
+|Grab and store top 10 usernames and associated score|LeaderboardActivity|
+|Grab and store user ranking|AccountsDB|
+|Grab extra selected account information from AccountsDB on request||
+
+LeaderboardActivity
+|Responsibilities|Collaborators|
+|---|---|
+|Display 10 usernames with the highest scores|LeaderboardController|
+|Display user score ranking compared to other users||
+|Allow user to click on individual top users for more information on them||
+
+MapsController
+|Responsibilities|Collaborators|
+|---|---|
+|Get current location if allowed|MapsActivity|
+|Gather nearby QRCodes based on current location|PublicQRCodesDB|
 
 MapsActivity
-|Collaborators|Responsibilities|
-|----|---|
+|Responsibilities|Collaborators|
+|---|---|
+|Display only a warning if location settings are off|MapsController|
+|Display map of QRCodes scanned in your area||
+|Display search button to refresh search||
+|Allow user to click on list view button to see locations display in a list format||
+
+PublicQRCodesDB
+|Responsibilities|Collaborators|
+|---|---|
+|Adds new QRCodes with users who found it to Firebase Firestore database|PublicQRCodesDBConnector|
+|Updates users that have found QRCodes in Firebase Firestore database||
+|Gets QRCodes and usernames from Firebase Firestore database||
+
+PublicQRCodesDBConnector
+|Responsibilities|Collaborators|
+|---|---|
+|Connects to the Firebase Firestore database||
