@@ -4,13 +4,13 @@ NewAccountActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Allow user to input username|NewAccountController|
-|Allow user to in put contact information||
+|Allow user to input contact information||
 |Gives alert if username is already in use||
 
 NewAccountController
 |Responsibilities|Collaborators|
 |---|---|
-|Tell the AccountsDB about the addition of a new user in NewAccountActivity|GlobalAccountsDB|
+|Tell the AccountsDB about the addition of a new user in NewAccountActivity|AccountDB|
 |Check if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
 
 AccountDB
@@ -18,10 +18,9 @@ AccountDB
 |---|---|
 |Create new accounts in the Firebase Firestore Database|AccountDBConnector|
 |Create/add/delete all values from accounts in Firebase Firestore database|NewCodeController|
-|Maintain and read all account values in Firebase Firestore database|
-||Account|
+|Maintain all account values in Firebase Firestore database|LeaderboardsController|
+|Read all account values in Firebase Firestore database|Account|
 ||FriendsController|
-||LeaderboardsController|
 
 AccountsDBConnector
 |Responsibilities|Collaborators|
@@ -31,30 +30,30 @@ AccountsDBConnector
 Account
 |Responsibilities|Collaborators|
 |---|---|
-|Has a list of QRCodes||
-|Has a list of friends||
-|Has a unique username||
-|Has user rank||
-|Has geolocation preference||
-|Has contact information||
+|Keeps a list of QRCodes|QRCode|
+|Keeps a list of friends||
+|Keeps a unique username||
+|Keeps a user rank||
+|Keeps a geolocation preference||
+|Keeps contact information||
 
 NewCodeController
 |Responsibilities|Collaborators|
 |---|---|
-|Activate photo camera in CameraCodeActivity and PhotoActivity|CameracodeActivity|
-|Scan QRCodes in CameraCodeActivity camera view|ScannedcodeActivty|
-|Send user from CameraCodeActivity to ScannedcodeActivity on scan|CodeInterpreter|
-|Send scanned QRcode to CodeInterpreter and receive new QRCode|QRCode|
-|Send new QRCode to ScannedCodeActivity|PublicQRCodes|
-|Send QRCode from GeoAndCommentActivity to UserCodesDB||
+|Activate photo camera in CameraCodeActivity and PhotoActivity|CameraCodeActivity|
+|Scan QRCodes in CameraCodeActivity camera view|ScannedCodeActivty|
+|Send user from CameraCodeActivity to ScannedCodeActivity on scan|CodeInterpreter|
+|Send scanned QRCode to CodeInterpreter and receive new QRCode|QRCode|
+|Send new QRCode to ScannedCodeActivity|PublicQRCodesDB|
+|Send new QRCode from GeoAndCommentActivity to AccountDB and PublicQRCodesDB and updates database and controller stats accordingly accordingly|AccountsDB|
 |Tell PublicQRCodesDB if a created the user allow for a QRCodes geolocation||
 
 CodeInterpreter
 |Responsibilities|Collaborators|
 |---|---|
-|Determine the score of any inputed QRCode|NewCodeController|
-|Determine image from any inputed QRCode|QRCode|
-|Determine name from any inputed QRCode||
+|Determine the score of any valid inputed code|NewCodeController|
+|Determine image from any valid inputed code|QRCode|
+|Determine name from any valid inputed code||
 |Create QRCode object||
 
 CameraCodeActivity
@@ -66,7 +65,7 @@ CameraCodeActivity
 ScannedCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display score,image, and name of QRcode|NewCodeController|
+|Display score,image, and name of QRCode|NewCodeController|
 |Allow user to take photo of location or not (in PhotoActivity), then finalize code in GeoAndCommentActivity|CameracodeActivity|
 ||PhotoActivity|
 ||GeoAndCommentActivity|
@@ -84,16 +83,16 @@ GeoAndCommentActivity
 |Display score,image, and name of QRcode|ScannedCodeActivity|
 |Allow user to choose whether they want their geolocation recorded|PhotoActivity|
 |Allow user to comment on location (or leave blank)|QRCode|
-|Allow user to submit QRCode and add it to their stored codes||
+|Allow user to submit QRCode and add it to their stored codes|NewCodeController|
 
-QRCodes
+QRCode
 |Responsibilities|Collaborators|
 |---|---|
-|Has unique id||
-|Has unique image||
-|Has score||
-|May have geolocation||
-|May have location comment||
+|Keeps unique id||
+|Keeps unique image||
+|Keeps score||
+|May keep have geolocation||
+|May keep location comment||
 
 AccountController
 |Responsibilities|Collaborators|
@@ -168,7 +167,7 @@ MapsController
 |Responsibilities|Collaborators|
 |---|---|
 |Get current location if allowed|MapsActivity|
-|Gather nearby QRCodes based on current location|PublicQRCodesDB|
+|Gather nearby QRCodes from PublicQRCodesDB|PublicQRCodesDB|
 
 MapsActivity
 |Responsibilities|Collaborators|
@@ -177,15 +176,16 @@ MapsActivity
 |Display map of QRCodes scanned in your area||
 |Display search button to refresh search||
 |Allow user to click on list view button to see locations display in a list format||
+|Allow user to click on individual location to see other users that have found it and possible geolocation comment||
 
 PublicQRCodesDB
 |Responsibilities|Collaborators|
 |---|---|
 |Adds new QRCodes with users who found it to Firebase Firestore database|PublicQRCodesDBConnector|
-|Updates users that have found QRCodes in Firebase Firestore database||
-|Gets QRCodes and usernames from Firebase Firestore database||
+|Updates users that have found QRCodes in Firebase Firestore database|QRCode|
+|Reads QRCodes and usernames from Firebase Firestore database||
 
 PublicQRCodesDBConnector
 |Responsibilities|Collaborators|
 |---|---|
-|Connects to the Firebase Firestore database||
+|Connects to the Firebase Firestore database|PublicQRCodesDB|
