@@ -109,5 +109,6 @@ Collaborators
 Responsibilities
 
 MapsActivity
-Collaborators
-Responsibilities
+|Collaborators|Responsibilities|
+|----|---|
+|Stuff1|Stuff2|
