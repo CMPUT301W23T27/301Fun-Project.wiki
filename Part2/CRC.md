@@ -1,6 +1,6 @@
 Classes:
 
-# **NewAccountActivity**
+# NewAccountActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Allow user to input username|NewAccountController|
