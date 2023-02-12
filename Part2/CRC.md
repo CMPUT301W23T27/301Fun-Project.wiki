@@ -1,13 +1,13 @@
-Classes:
+# NewAccount
 
-# NewAccountActivity
+## NewAccountActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Allow user to input username|NewAccountController|
 |Allow user to input contact information||
 |Gives alert if username is already in use||
 
-# NewAccountController
+## NewAccountController
 |Responsibilities|Collaborators|
 |---|---|
 |Tell the AccountsDB about the addition of a new user in NewAccountActivity|AccountDB|
