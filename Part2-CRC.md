@@ -29,7 +29,7 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Keeps a list of QRCodes|QRCode|
-|Keeps a list of friends||
+|Keeps a list of friend usernames||
 |Keeps a unique username||
 |Keeps a user rank||
 |Keeps a geolocation preference||
@@ -40,7 +40,7 @@
 ## ViewAccountController
 |Responsibilities|Collaborators|
 |---|---|
-|Get and store account information from AccountDB for use by ViewAccountActivity|AccountDB|
+|Gets, stores and updates account information from AccountDB for use by ViewAccountActivity|AccountDB|
 |Tell AccountDB about any changes to user account in ViewAccountActivity|ViewAccountActivity|
 ||Account|
 
@@ -122,17 +122,17 @@
 ## MyCodesController
 |Responsibilities|Collaborators|
 |---|---|
-|Store user Account QRCodes from AccountDB|AccountDB|
-|Tell AccountDB about any deleted QRCodes|MyCodesActivity|
+|Gets, stores and updates user Account QRCodes from AccountDB|AccountDB|
+|Tells AccountDB about any deleted QRCodes|MyCodesActivity|
 |Calculates QRCode quantity and total score|PublicQRCodesDB|
-|Check and store a QRCode's users who've found it, geolocation photo and comments|Account|
-||QRCode|
+|Checks and store a QRCode's users who've found it, geolocation photo and comments when clicked|Account|
+|Sorts the QRCodes based on highest and lowest score|QRCode|
 
 ## MyCodesActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display list of QRCodes|MyCodesController|
-|Allow user to sort QRCodes||
+|Allow user to sort QRCodes based on highest and lowest score||
 |Allow user to click on specific code||
 |Allow user to delete any QRCode||
 |Allow user to click on individual QRCodes to display account that have also found it possible geolocation and comments||
@@ -144,15 +144,15 @@
 ## FriendsController
 |Responsibilities|Collaborators|
 |---|---|
-|Store user's list of friends|AccountDB|
+|Gets, stores and updates user's list of friend usernames|AccountDB|
 |Get other user's account information from AccountDB on request|FriendsActivity|
 |Tell AccountDB about any new friends added|Account|
 
 ## FriendsActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display list of account friends|FriendsController|
-|Allow user to click on specific friend to view their account information, and add as friend if not added already||
+|Display list of account friend usernames|FriendsController|
+|Allow user to click on specific friend username to view their account information, and add as friend if not added already||
 |Allow user to view leaderboards||
 |Allow user to search for a specific account name and view if it exists||
 
@@ -161,8 +161,8 @@
 ## LeaderboardController
 |Responsibilities|Collaborators|
 |---|---|
-|Gets and stores top 10 user's username, ranking, and associated score|LeaderboardActivity|
-|Gets and stores user ranking|AccountsDB|
+|Gets, stores and updates top 10 user's username, ranking, and associated score|LeaderboardActivity|
+|Gets, stores and updates user ranking|AccountsDB|
 |Gets extra selected account information from AccountsDB on request|Account|
 
 ## LeaderboardActivity
@@ -177,7 +177,7 @@
 ## MapsController
 |Responsibilities|Collaborators|
 |---|---|
-|Get current location if allowed|MapsActivity|
+|Gets, stores and updates current location if allowed|MapsActivity|
 |Gather nearby QRCodes from PublicQRCodesDB|PublicQRCodesDB|
 ||QRCode|
 ||Account|
