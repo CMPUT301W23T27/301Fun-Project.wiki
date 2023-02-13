@@ -1,4 +1,6 @@
 # QRCode
+
+## QRCode
 |Responsibilities|Collaborators|
 |---|---|
 |Keeps unique id||
@@ -146,16 +148,9 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Display list of account friends|FriendsController|
-|Allow user to click on specific friend and go to FriendsCodesActivity|FriendsCodesActivity|
+|Allow user to click on specific friend to view their account information, and add as friend if not added already|FriendsCodesActivity|
 |Allow user to view leaderboards||
 |Allow user to search for a specific account name and view if it exists||
-
-## FriendsCodesActivity
-|Responsibilities|Collaborators|
-|---|---|
-|Display friend's list of QRCodes|FriendsController|
-|Display friend's contact information|FriendsActivity|
-|Allow user to add friend if they are not already added||
 
 # Leaderboard
 
