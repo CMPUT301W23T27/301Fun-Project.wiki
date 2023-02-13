@@ -36,7 +36,7 @@
 |Keeps a geolocation preference||
 |Keeps contact information||
 
-#ViewAccount
+# ViewAccount
 
 ## ViewAccountController
 |Responsibilities|Collaborators|
