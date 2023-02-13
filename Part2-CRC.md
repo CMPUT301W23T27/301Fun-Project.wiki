@@ -16,10 +16,9 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Create new accounts in the Firebase Firestore Database|AccountDBConnector|
-|Create/add/delete all values from accounts in Firebase Firestore database|NewCodeController|
-|Maintain all account values in Firebase Firestore database|LeaderboardsController|
-|Read all account values in Firebase Firestore database|Account|
-||FriendsController|
+|Create/add/delete all values from accounts in Firebase Firestore database|Account|
+|Maintain all account values in Firebase Firestore database|QRCodes|
+|Read all account values in Firebase Firestore database||
 
 ## AccountsDBConnector
 |Responsibilities|Collaborators|
