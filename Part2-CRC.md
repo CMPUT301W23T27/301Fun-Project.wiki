@@ -4,7 +4,7 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Keeps unique id||
-|Keeps generated image based on unique id||
+|Keeps generated image||
 |Keeps score||
 |May keep geolocation||
 |May keep location photo||
@@ -135,7 +135,7 @@
 |Allows user to sort QRCodes based on highest and lowest score||
 |Allows user to click on specific code||
 |Allows user to delete any QRCode||
-|Allows user to click on individual QRCodes to display account that have also found it possible geolocation and comments||
+|Allows user to click on individual QRCodes to display account that have also found it possible geolocation and comments (from PublicQRCodesDB)||
 |Displays quantity of QRCodes||
 |Displays total account score||
 
