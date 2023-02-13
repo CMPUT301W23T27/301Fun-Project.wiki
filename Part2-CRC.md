@@ -49,7 +49,7 @@
 |---|---|
 |Displays account geolocation preference and option to change it|ViewAccountController|
 |Displays username||
-|Displays contact information||
+|Displays contact information and gives user ability the to change it or delete it||
 
 # NewAccount
 
@@ -162,7 +162,7 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Gets, stores and updates top 10 user's username, ranking, and associated score|LeaderboardActivity|
-|Gets, stores and updates user ranking|AccountsDB|
+|Gets, stores and updates user ranking|AccountDB|
 |Gets, stores and updates extra selected account information from AccountsDB on request|Account|
 
 ## LeaderboardActivity
