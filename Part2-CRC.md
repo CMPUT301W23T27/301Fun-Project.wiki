@@ -30,7 +30,7 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Get and store account information from AccountDB for use by AccountActivity|AccountDB|
-||AccountActivity|
+|Tell AccountDB about any changes to user account in AccountActivity|AccountActivity|
 
 ## AccountActivity
 |Responsibilities|Collaborators|
