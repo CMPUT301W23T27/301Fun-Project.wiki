@@ -26,20 +26,6 @@
 |---|---|
 |Connects to the Firebase Firestore database|AccountDB|
 
-## AccountController
-|Responsibilities|Collaborators|
-|---|---|
-|Get and store account information from AccountDB for use by AccountActivity|AccountDB|
-|Tell AccountDB about any changes to user account in AccountActivity|AccountActivity|
-
-## AccountActivity
-|Responsibilities|Collaborators|
-|---|---|
-|Display account geolocation preference and option to change it|AccountController|
-|Display username|
-|Display contact information|
-
-
 ## Account
 |Responsibilities|Collaborators|
 |---|---|
@@ -49,6 +35,21 @@
 |Keeps a user rank||
 |Keeps a geolocation preference||
 |Keeps contact information||
+
+#ViewAccount
+
+## ViewAccountController
+|Responsibilities|Collaborators|
+|---|---|
+|Get and store account information from AccountDB for use by AccountActivity|AccountDB|
+|Tell AccountDB about any changes to user account in AccountActivity|AccountActivity|
+
+## ViewAccountActivity
+|Responsibilities|Collaborators|
+|---|---|
+|Display account geolocation preference and option to change it|AccountController|
+|Display username|
+|Display contact information|
 
 # NewAccount
 
