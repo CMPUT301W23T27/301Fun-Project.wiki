@@ -29,13 +29,13 @@
 ## AccountController
 |Responsibilities|Collaborators|
 |---|---|
-|Store (non-code) account information for use by AccountActivity|AccountDB|
+|Get and store account information from AccountDB for use by AccountActivity|AccountDB|
 ||AccountActivity|
 
 ## AccountActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display account geolocation preference|AccountController|
+|Display account geolocation preference and option to change it|AccountController|
 |Display username|
 |Display contact information|
 
@@ -52,18 +52,18 @@
 
 # NewAccount
 
+## NewAccountController
+|Responsibilities|Collaborators|
+|---|---|
+|Tells the AccountDB about the addition of a new user in NewAccountActivity|AccountDB|
+|Checks if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
+
 ## NewAccountActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Allow user to input username|NewAccountController|
 |Allow user to input contact information||
 |Gives alert if username is already in use||
-
-## NewAccountController
-|Responsibilities|Collaborators|
-|---|---|
-|Tells the AccountDB about the addition of a new user in NewAccountActivity|AccountDB|
-|Checks if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
 
 # AddCode
 
@@ -95,7 +95,7 @@
 ## ScannedCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display score,image, and name of QRCode|AddCodeController|
+|Display score, image, and name of QRCode|AddCodeController|
 |Allow user to take photo of location or not (in PhotoActivity), then finalize code in GeoAndCommentActivity|CameracodeActivity|
 ||PhotoActivity|
 ||GeoAndCommentActivity|
