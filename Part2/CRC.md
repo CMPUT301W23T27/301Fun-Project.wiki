@@ -1,3 +1,52 @@
+# QRCode
+|Responsibilities|Collaborators|
+|---|---|
+|Keeps unique id||
+|Keeps unique image||
+|Keeps score||
+|May keep have geolocation||
+|May keep location comment||
+
+# Account
+
+## AccountDB
+|Responsibilities|Collaborators|
+|---|---|
+|Create new accounts in the Firebase Firestore Database|AccountDBConnector|
+|Create/add/delete all values from accounts in Firebase Firestore database|NewCodeController|
+|Maintain all account values in Firebase Firestore database|LeaderboardsController|
+|Read all account values in Firebase Firestore database|Account|
+||FriendsController|
+
+## AccountsDBConnector
+|Responsibilities|Collaborators|
+|---|---|
+|Connects to the Firebase Firestore database|AccountDB|
+
+## AccountController
+|Responsibilities|Collaborators|
+|---|---|
+|Store (non-code) account information for use by AccountActivity|AccountDB|
+||AccountActivity|
+
+## AccountActivity
+|Responsibilities|Collaborators|
+|---|---|
+|Display account geolocation preference|AccountController|
+|Display username|
+|Display contact information|
+
+
+## Account
+|Responsibilities|Collaborators|
+|---|---|
+|Keeps a list of QRCodes|QRCode|
+|Keeps a list of friends||
+|Keeps a unique username||
+|Keeps a user rank||
+|Keeps a geolocation preference||
+|Keeps contact information||
+
 # NewAccount
 
 ## NewAccountActivity
@@ -13,31 +62,9 @@
 |Tell the AccountsDB about the addition of a new user in NewAccountActivity|AccountDB|
 |Check if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
 
-# AccountDB
-|Responsibilities|Collaborators|
-|---|---|
-|Create new accounts in the Firebase Firestore Database|AccountDBConnector|
-|Create/add/delete all values from accounts in Firebase Firestore database|NewCodeController|
-|Maintain all account values in Firebase Firestore database|LeaderboardsController|
-|Read all account values in Firebase Firestore database|Account|
-||FriendsController|
+# NewCode
 
-# AccountsDBConnector
-|Responsibilities|Collaborators|
-|---|---|
-|Connects to the Firebase Firestore database|AccountDB|
-
-# Account
-|Responsibilities|Collaborators|
-|---|---|
-|Keeps a list of QRCodes|QRCode|
-|Keeps a list of friends||
-|Keeps a unique username||
-|Keeps a user rank||
-|Keeps a geolocation preference||
-|Keeps contact information||
-
-# NewCodeController
+## NewCodeController
 |Responsibilities|Collaborators|
 |---|---|
 |Activate photo camera in CameraCodeActivity and PhotoActivity|CameraCodeActivity|
@@ -48,7 +75,7 @@
 |Send new QRCode from GeoAndCommentActivity to AccountDB and PublicQRCodesDB and updates database and controller stats accordingly accordingly|AccountsDB|
 |Tell PublicQRCodesDB if a created the user allow for a QRCodes geolocation||
 
-# CodeInterpreter
+## CodeInterpreter
 |Responsibilities|Collaborators|
 |---|---|
 |Determine the score of any valid inputed code|NewCodeController|
@@ -56,13 +83,13 @@
 |Determine name from any valid inputed code||
 |Create QRCode object||
 
-# CameraCodeActivity
+## CameraCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display phone camera view|NewCodeController|
 ||ScannedCodeActivity|
 
-# ScannedCodeActivity
+## ScannedCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display score,image, and name of QRCode|NewCodeController|
@@ -70,14 +97,14 @@
 ||PhotoActivity|
 ||GeoAndCommentActivity|
 
-# PhotoActivity
+## PhotoActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Allow user to take photo|NewCodeController|
 |Allow user to confirm taken photo and finalize (go to GeoAndCommentAcitivty) or retake|ScannedCodeActivity|
 ||GeoAndCommentActivity|
 
-# GeoAndCommentActivity
+## GeoAndCommentActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display score,image, and name of QRcode|ScannedCodeActivity|
@@ -85,36 +112,16 @@
 |Allow user to comment on location (or leave blank)|QRCode|
 |Allow user to submit QRCode and add it to their stored codes|NewCodeController|
 
-# QRCode
-|Responsibilities|Collaborators|
-|---|---|
-|Keeps unique id||
-|Keeps unique image||
-|Keeps score||
-|May keep have geolocation||
-|May keep location comment||
+# MyCodes
 
-# AccountController
-|Responsibilities|Collaborators|
-|---|---|
-|Store (non-code) account information for use by AccountActivity|AccountDB|
-||AccountActivty|
-
-# AccountActivity
-|Responsibilities|Collaborators|
-|---|---|
-|Display account geolocation preference|AccountController|
-|Display username|
-|Display contact information|
-
-# MyCodesController
+## MyCodesController
 |Responsibilities|Collaborators|
 |---|---|
 |Store Account QRCodes from AccountDB|AccountDB|
 |Send QRCodes information to MyCodesActivity and MyCodesOnClickActivity||
 |Calculate QRCode quantity and total score|
 
-# MyCodesActivity
+## MyCodesActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display list of QRCodes|MyCodesController|
@@ -123,53 +130,58 @@
 |Display quantity of QRCodes||
 |Display total account score||
 
-
-# MyCodesOnClickActivity
+## MyCodesOnClickActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display more information on selected QRCode|MyCodesActivity|
 ||MyCodesController|
 
-# FriendsController
+# Friends
+
+## FriendsController
 |Responsibilities|Collaborators|
 |---|---|
 |Store account's list of friends|AccountDB|
 |Get friend's account information on request||
 
-# FriendsActivity
+## FriendsActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display list of account friends|FriendsController|
 |Allow user to click on specific friend and go to FriendsCodesActivity|FriendsCodesActivity|
 |Allow user to view leaderboards||
 
-# FriendsCodesActivity
+## FriendsCodesActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display friend's list of QRCodes|FriendsController|
 |Display friend's contact information|FriendsActivity|
 
-# LeaderboardController
+# Leaderboard
+
+## LeaderboardController
 |Responsibilities|Collaborators|
 |---|---|
 |Grab and store top 10 usernames and associated score|LeaderboardActivity|
 |Grab and store user ranking|AccountsDB|
 |Grab extra selected account information from AccountsDB on request||
 
-# LeaderboardActivity
+## LeaderboardActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display 10 usernames with the highest scores|LeaderboardController|
 |Display user score ranking compared to other users||
 |Allow user to click on individual top users for more information on them||
 
-# MapsController
+# Maps
+
+## MapsController
 |Responsibilities|Collaborators|
 |---|---|
 |Get current location if allowed|MapsActivity|
 |Gather nearby QRCodes from PublicQRCodesDB|PublicQRCodesDB|
 
-# MapsActivity
+## MapsActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display only a warning if location settings are off|MapsController|
@@ -178,14 +190,16 @@
 |Allow user to click on list view button to see locations display in a list format||
 |Allow user to click on individual location to see other users that have found it and possible geolocation comment||
 
-# PublicQRCodesDB
+# PublicQRCodes
+
+## PublicQRCodesDB
 |Responsibilities|Collaborators|
 |---|---|
 |Adds new QRCodes with users who found it to Firebase Firestore database|PublicQRCodesDBConnector|
 |Updates users that have found QRCodes in Firebase Firestore database|QRCode|
 |Reads QRCodes and usernames from Firebase Firestore database||
 
-# PublicQRCodesDBConnector
+## PublicQRCodesDBConnector
 |Responsibilities|Collaborators|
 |---|---|
 |Connects to the Firebase Firestore database|PublicQRCodesDB|
