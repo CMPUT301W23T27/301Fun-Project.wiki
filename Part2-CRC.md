@@ -42,6 +42,7 @@
 |---|---|
 |Get and store account information from AccountDB for use by ViewAccountActivity|AccountDB|
 |Tell AccountDB about any changes to user account in ViewAccountActivity|ViewAccountActivity|
+||Account|
 
 ## ViewAccountActivity
 |Responsibilities|Collaborators|
@@ -55,8 +56,9 @@
 ## NewAccountController
 |Responsibilities|Collaborators|
 |---|---|
-|Tells the AccountDB about the addition of a new user in NewAccountActivity|AccountDB|
+|Tells the AccountDB about the addition of a new account in NewAccountActivity|AccountDB|
 |Checks if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
+|Create new account object|Account|
 
 ## NewAccountActivity
 |Responsibilities|Collaborators|
@@ -76,7 +78,7 @@
 |Send scanned QRCode to CodeInterpreter and receive new QRCode|QRCode|
 |Send new QRCode to ScannedCodeActivity|PublicQRCodesDB|
 |Send new QRCode from GeoAndCommentActivity to AccountDB and PublicQRCodesDB and updates database and controller stats accordingly accordingly|AccountsDB|
-|Tell PublicQRCodesDB if a created the user allow for a QRCodes geolocation||
+|Tell PublicQRCodesDB if a created the user allow for a QRCodes geolocation|Account|
 
 ## CodeInterpreter
 |Responsibilities|Collaborators|
@@ -123,7 +125,8 @@
 |Store user Account QRCodes from AccountDB|AccountDB|
 |Tell AccountDB about any deleted QRCodes|MyCodesActivity|
 |Calculates QRCode quantity and total score|PublicQRCodesDB|
-|Check and store a QRCode's users who've found it, geolocation photo and comments||
+|Check and store a QRCode's users who've found it, geolocation photo and comments|Account|
+||QRCode|
 
 ## MyCodesActivity
 |Responsibilities|Collaborators|
@@ -143,7 +146,7 @@
 |---|---|
 |Store user's list of friends|AccountDB|
 |Get other user's account information from AccountDB on request|FriendsActivity|
-|Tell AccountDB about any new friends added||
+|Tell AccountDB about any new friends added|Account|
 
 ## FriendsActivity
 |Responsibilities|Collaborators|
@@ -160,7 +163,7 @@
 |---|---|
 |Gets and stores top 10 user's username, ranking, and associated score|LeaderboardActivity|
 |Gets and stores user ranking|AccountsDB|
-|Gets extra selected account information from AccountsDB on request||
+|Gets extra selected account information from AccountsDB on request|Account|
 
 ## LeaderboardActivity
 |Responsibilities|Collaborators|
@@ -176,6 +179,8 @@
 |---|---|
 |Get current location if allowed|MapsActivity|
 |Gather nearby QRCodes from PublicQRCodesDB|PublicQRCodesDB|
+||QRCode|
+||Account|
 
 ## MapsActivity
 |Responsibilities|Collaborators|
