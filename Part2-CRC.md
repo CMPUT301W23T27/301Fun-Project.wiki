@@ -62,16 +62,16 @@
 ## NewAccountController
 |Responsibilities|Collaborators|
 |---|---|
-|Tell the AccountsDB about the addition of a new user in NewAccountActivity|AccountDB|
-|Check if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
+|Tells the AccountDB about the addition of a new user in NewAccountActivity|AccountDB|
+|Checks if username from NewAccountActivity is unique in AccountDB|NewAccountActivity|
 
-# NewCode
+# AddCode
 
-## NewCodeController
+## AddCodeController
 |Responsibilities|Collaborators|
 |---|---|
 |Activate photo camera in CameraCodeActivity and PhotoActivity|CameraCodeActivity|
-|Scan QRCodes in CameraCodeActivity camera view|ScannedCodeActivty|
+|Scan QRCodes in CameraCodeActivity camera view|ScannedCodeActivity|
 |Send user from CameraCodeActivity to ScannedCodeActivity on scan|CodeInterpreter|
 |Send scanned QRCode to CodeInterpreter and receive new QRCode|QRCode|
 |Send new QRCode to ScannedCodeActivity|PublicQRCodesDB|
@@ -81,7 +81,7 @@
 ## CodeInterpreter
 |Responsibilities|Collaborators|
 |---|---|
-|Determine the score of any valid inputed code|NewCodeController|
+|Determine the score of any valid inputed code|AddCodeController|
 |Determine image from any valid inputed code|QRCode|
 |Determine name from any valid inputed code||
 |Create QRCode object||
@@ -89,13 +89,13 @@
 ## CameraCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display phone camera view|NewCodeController|
+|Display phone camera view|AddCodeController|
 ||ScannedCodeActivity|
 
 ## ScannedCodeActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display score,image, and name of QRCode|NewCodeController|
+|Display score,image, and name of QRCode|AddCodeController|
 |Allow user to take photo of location or not (in PhotoActivity), then finalize code in GeoAndCommentActivity|CameracodeActivity|
 ||PhotoActivity|
 ||GeoAndCommentActivity|
@@ -103,17 +103,17 @@
 ## PhotoActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Allow user to take photo|NewCodeController|
-|Allow user to confirm taken photo and finalize (go to GeoAndCommentAcitivty) or retake|ScannedCodeActivity|
+|Allow user to take photo|AddCodeController|
+|Allow user to confirm taken photo or retake|ScannedCodeActivity|
 ||GeoAndCommentActivity|
 
 ## GeoAndCommentActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display score,image, and name of QRcode|ScannedCodeActivity|
+|Display score, image, and name of QRCode|ScannedCodeActivity|
 |Allow user to choose whether they want their geolocation recorded|PhotoActivity|
 |Allow user to comment on location (or leave blank)|QRCode|
-|Allow user to submit QRCode and add it to their stored codes|NewCodeController|
+|Allow user to submit QRCode and add it to their stored codes|AddCodeController|
 
 # MyCodes
 
