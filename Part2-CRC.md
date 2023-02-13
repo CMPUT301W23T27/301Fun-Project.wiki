@@ -40,8 +40,8 @@
 ## ViewAccountController
 |Responsibilities|Collaborators|
 |---|---|
-|Get and store account information from AccountDB for use by AccountActivity|AccountDB|
-|Tell AccountDB about any changes to user account in AccountActivity|AccountActivity|
+|Get and store account information from AccountDB for use by ViewAccountActivity|AccountDB|
+|Tell AccountDB about any changes to user account in ViewAccountActivity|AccountActivity|
 
 ## ViewAccountActivity
 |Responsibilities|Collaborators|
