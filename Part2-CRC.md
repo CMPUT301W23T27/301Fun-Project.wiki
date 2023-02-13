@@ -122,7 +122,8 @@
 |---|---|
 |Store user Account QRCodes from AccountDB|AccountDB|
 |Tell AccountDB about any deleted QRCodes|MyCodesActivity|
-|Calculates QRCode quantity and total score||
+|Calculates QRCode quantity and total score|PublicQRCodesDB|
+|Check and store a QRCode's users who've found it, geolocation photo and comments||
 
 ## MyCodesActivity
 |Responsibilities|Collaborators|
@@ -131,7 +132,7 @@
 |Allow user to sort QRCodes|MyCodesClickedActivity|
 |Allow user to click on specific code||
 |Allow user to delete any QRCode||
-|Allow user to click on individual QRCodes to display possible geolocation and comments|
+|Allow user to click on individual QRCodes to display account that have also found it possible geolocation and comments|
 |Display quantity of QRCodes||
 |Display total account score||
 
