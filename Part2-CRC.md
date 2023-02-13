@@ -129,10 +129,10 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Display list of QRCodes|MyCodesController|
-|Allow user to sort QRCodes|MyCodesClickedActivity|
+|Allow user to sort QRCodes||
 |Allow user to click on specific code||
 |Allow user to delete any QRCode||
-|Allow user to click on individual QRCodes to display account that have also found it possible geolocation and comments|
+|Allow user to click on individual QRCodes to display account that have also found it possible geolocation and comments||
 |Display quantity of QRCodes||
 |Display total account score||
 
@@ -143,13 +143,13 @@
 |---|---|
 |Store user's list of friends|AccountDB|
 |Get other user's account information from AccountDB on request|FriendsActivity|
-|Tell AccountDB about any new friends added|FriendsCodesActivity|
+|Tell AccountDB about any new friends added||
 
 ## FriendsActivity
 |Responsibilities|Collaborators|
 |---|---|
 |Display list of account friends|FriendsController|
-|Allow user to click on specific friend to view their account information, and add as friend if not added already|FriendsCodesActivity|
+|Allow user to click on specific friend to view their account information, and add as friend if not added already||
 |Allow user to view leaderboards||
 |Allow user to search for a specific account name and view if it exists||
 
