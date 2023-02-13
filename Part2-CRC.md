@@ -41,14 +41,14 @@
 |Responsibilities|Collaborators|
 |---|---|
 |Get and store account information from AccountDB for use by ViewAccountActivity|AccountDB|
-|Tell AccountDB about any changes to user account in ViewAccountActivity|AccountActivity|
+|Tell AccountDB about any changes to user account in ViewAccountActivity|ViewAccountActivity|
 
 ## ViewAccountActivity
 |Responsibilities|Collaborators|
 |---|---|
-|Display account geolocation preference and option to change it|AccountController|
-|Display username|
-|Display contact information|
+|Display account geolocation preference and option to change it|ViewAccountController|
+|Display username||
+|Display contact information||
 
 # NewAccount
 
