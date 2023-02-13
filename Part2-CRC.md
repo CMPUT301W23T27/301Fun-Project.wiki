@@ -6,7 +6,7 @@
 |Keeps unique id||
 |Keeps generated image based on unique id||
 |Keeps score||
-|May keep have geolocation||
+|May keep geolocation||
 |May keep location photo||
 |May keep location comment||
 
