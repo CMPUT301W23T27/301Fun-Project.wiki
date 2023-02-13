@@ -19,7 +19,7 @@
   * Part 1
     * Team Creation 
   * Part 2
-    * [Product Backlog](/CMPUT301W23T27/301Fun-Project/wiki/Part2-Backlog)
+    * [Product Backlog](https://github.com/orgs/CMPUT301W23T27/projects/1)
     * [UI & Storyboard](/CMPUT301W23T27/301Fun-Project/wiki/Part2-UI_Storyboard)
     * [Object Oriented Analysis](/CMPUT301W23T27/301Fun-Project/wiki/Part2-CRC)
     * [Tool Use](/CMPUT301W21T02/301Fun-Project/wiki/Part2-ToolUse)
