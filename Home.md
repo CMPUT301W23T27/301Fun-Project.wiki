@@ -13,7 +13,10 @@
 | Joel W |  |
 
 ## Meeting Minutes
+  Part 2
   - [10-Feb-2023](CMPUT301W23T27/301Fun-Project/wiki/Meeting-2023-02-10)
+  Part 3
+  
 
 ## Project Milestones
   * Part 1
