@@ -25,7 +25,7 @@
     * [Tool Use](/CMPUT301W21T02/301Fun-Project/wiki/Part2-ToolUse)
   * Part 3
     * [Product Backlog](https://github.com/orgs/CMPUT301W23T27/projects/1)
-    * [UI & Storyboard](/CMPUT301W23T27/301Fun-Project/wiki/Part2-UI_Storyboard)
+    * [UI & Storyboard](/CMPUT301W23T27/301Fun-Project/wiki/Part-3-UI_Storyboard)
     * [Object Oriented Analysis](/CMPUT301W23T27/301Fun-Project/wiki/Part2-CRC)
     * [UML Class Diagram](/CMPUT301W23T27/301Fun-Project/wiki/Part-3-Object-Oriented-Design)
     * [Tool Use](/CMPUT301W21T02/301Fun-Project/wiki/Part2-ToolUse)
